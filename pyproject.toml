@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "imprint-ui"
+version = "0.2.0-alpha"
+readme = "README.md"
+requires-python = ">=3.14,<3.15"
+authors = [
+    { name = "Sherali Safaralizoda", email = "shs06main@gmail.com" }
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Topic :: Office/Business :: Financial :: Investment",
+    "Programming Language :: Python :: 3.14",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: Microsoft :: Windows",
+    "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)",
+]
+dependencies = [
+    "alembic>=1.20.1",
+    "asyncpg>=0.32.0",
+    "fastapi>=0.165.1",
+    "sqlalchemy>=2.1.10",
+    "uvicorn>=0.55.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
+    "ty>=1.1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/shs-me/Imprint-UI"
+Repository = "https://github.com/shs-me/Imprint-UI.git"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/imprint-ui"]
+
+[tool.pytest.ini_options]
+testpaths = [
+    "tests/unit",
+    "tests/integration"
+]
+pythonpath = ["src"]
+addopts = "--cov=imprint --cov-report=term-missing"
+
+[tool.ruff]
+line-length = 80
+
+[tool.ruff.lint]
+ignore = [
+     "BLE001"
+]

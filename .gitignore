@@ -1,0 +1,12 @@
+*.env
+*.egg-info
+.venv
+.ropeproject
+.pytest_cache
+.ruff_cache
+.coverage
+htmlcov
+__pycache__/
+ai-tmp/
+data
+logs
